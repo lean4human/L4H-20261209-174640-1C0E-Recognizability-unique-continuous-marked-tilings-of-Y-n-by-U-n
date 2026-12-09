@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-174640-1C0E-Recognizability-unique-continuous-marked-tilings-of-Y-n-by-U-n",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Set $U_0=0$, $V_0=1$, $m_n=(n+1)!$, $U_{n+1}=U_n^{2m_n}V_n^{m_n}$, $V_{n+1}=U_n^{m_n}V_n^{2m_n}$, and let $H_n$ be the common length of $U_n$ and $V_n$. Let $Y_n$ be the set of all bi-infinite concatenations of $U_n,V_n$ with every phase modulo $H_n$, and $Y=\\bigcap_nY_n$. A marked tiling of $y\\in Y_n$ is a phase $\\theta\\in\\{0,\\dots,H_n-1\\}$ (the position of the origin in its tile) together with a type sequence $t:\\mathbb Z\\to\\{U,V\\}$ whose concatenation is $y$. Then for every $n$: (a) every $y\\in Y_n$ has exactly one marked tiling; (b) the map $y\\mapsto(\\theta,t)$ is continuous on $Y_n$; (c) for $y\\in Y$ the level-$n$ tiling refines the level-$(n+1)$ tiling, that is $\\theta_n=\\theta_{n+1}\\bmod H_n$, and each $(n+1)$-tile of type $U_{n+1}$ (resp. $V_{n+1}$) splits into $n$-tiles of types $U^{2m_n}V^{m_n}$ (resp. $U^{m_n}V^{2m_n}$). The case $n=0$ is included, with $H_0=1$.",
+          "title": "Recognizability: unique continuous marked tilings of $Y_n$ by $U_n,V_n$, refining each other on $Y$",
+          "value": "The construction needs to read off, continuously and canonically, where a point sits inside its level-$n$ blocks. These phases give aperiodicity and the continuous cocycle that trivializes permutation actions.\n\nThe transitions $10$ in the type sequence mark where parent tiles start, and the run lengths $2m_n$ versus $m_n$ distinguish the two parent types. This gives uniqueness and continuity of the tiling at each level, and the refinement follows from the recursion."
+        },
+        "zh": {
+          "statement": "令 $U_0=0$，$V_0=1$，$m_n=(n+1)!$，$U_{n+1}=U_n^{2m_n}V_n^{m_n}$，$V_{n+1}=U_n^{m_n}V_n^{2m_n}$，并设 $H_n$ 为 $U_n,V_n$ 的公共长度。令 $Y_n$ 为所有由 $U_n,V_n$ 拼接而成的双向无限序列（允许模 $H_n$ 的任意相位）之集，$Y=\\bigcap_nY_n$。$y\\in Y_n$ 的标记铺砌是指一个相位 $\\theta\\in\\{0,\\dots,H_n-1\\}$（原点在其所在砖块中的位置）以及一个类型序列 $t:\\mathbb Z\\to\\{U,V\\}$，其拼接恰为 $y$。则对每个 $n$：(a) 每个 $y\\in Y_n$ 恰有一个标记铺砌；(b) 映射 $y\\mapsto(\\theta,t)$ 在 $Y_n$ 上连续；(c) 对 $y\\in Y$，第 $n$ 层铺砌加细第 $(n+1)$ 层铺砌，即 $\\theta_n=\\theta_{n+1}\\bmod H_n$，且类型为 $U_{n+1}$（相应地 $V_{n+1}$）的每块 $(n+1)$ 层砖块分裂为类型为 $U^{2m_n}V^{m_n}$（相应地 $U^{m_n}V^{2m_n}$）的 $n$ 层砖块。包含 $n=0$ 的情形，此时 $H_0=1$。",
+          "title": "可识别性：$Y_n$ 上由 $U_n,V_n$ 给出的唯一连续标记铺砌，且在 $Y$ 上相互加细",
+          "value": "构造需要连续且规范地读出一个点在其第 $n$ 层块中的位置。这些相位给出非周期性，以及使置换作用平凡化的连续上循环。\n\n类型序列中的转换 $10$ 标出父砖块的起点，游程长度 $2m_n$ 与 $m_n$ 区分两种父类型。由此得到每一层铺砌的唯一性与连续性，加细性则由递推直接得出。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "quote_1: bytes 4738..4949 sha256 196e87cd8cbcf08277a8737fd0c37c024795ddff636d2e4ad67787cb67335dab; quote_2: bytes 4159..4336 sha256 7d3a21cad9dcb11b53b43cba492689e3a54b1c85c68cc753d06f5effa41932ed; quote_3: bytes 4388..4521 sha256 156e381f98c8c5a1cec06b3173473ace35f380f94138e68c85b90f8ba2756967",
+        "path": "README.md",
+        "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23885964\", \"current_version\": 2, \"doi\": \"10.5281/zenodo.23885965\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 12194, \"sha256\": \"d72a96ff874e970cc96ada12c1d20bd30a456dfa7105c8b31e1e65da9b790266\", \"url\": \"/api/v1/collected-papers/kang-jager-2026-universal-permutative-lift-refutation/files/source?version=2\"}, \"work\": \"kang-jager-2026-universal-permutative-lift-refutation\"}",
+        "revision": "4b5d852729ff1dec6644740d2396ba7960654115",
+        "sha256": "b840135a85a59be6116f9e615f244b7e696532fb513ee76798e24324668513fe"
+      },
+      "state": "preparing",
+      "target_digest": "1c823752f78758eebc4eba03bd03fa5710be7fa0a8f00c33be6699926e397aab"
+    }
+  }
 }
