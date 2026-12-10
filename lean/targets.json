@@ -24,6 +24,30 @@
           "value": "构造需要连续且规范地读出一个点在其第 $n$ 层块中的位置。这些相位给出非周期性，以及使置换作用平凡化的连续上循环。\n\n类型序列中的转换 $10$ 标出父砖块的起点，游程长度 $2m_n$ 与 $m_n$ 区分两种父类型。由此得到每一层铺砌的唯一性与连续性，加细性则由递推直接得出。"
         }
       },
+      "review": {
+        "boundary_cases": "$n=0$ included ($Y_0=A^{\\mathbb Z}$, $H_0=1$, trivial tiling).",
+        "correspondence": {
+          "conclusion": "(a) uniqueness of the marked tiling of each point of $Y_n$; (b) the map $y\\mapsto(\\theta,t)$ is continuous on $Y_n$; (c) on $Y$, the $n$-tiling is obtained by splitting each $(n+1)$-tile: $\\theta_n=\\theta_{n+1}\\bmod H_n$ and an $(n+1)$-tile of type $U_{n+1}$ (resp. $V_{n+1}$) splits into $n$-tiles of types $U^{2m_n}V^{m_n}$ (resp. $U^{m_n}V^{2m_n}$).",
+          "correspondence": "`klWords` follows the source recursion U_{n+1} = U_n^{2m_n} V_n^{m_n}, V_{n+1} = U_n^{m_n} V_n^{2m_n} with m_n = (n+1)!. `klConcat` uses Int ediv/emod with H_n > 0, which correctly places the origin at position θ of tile 0, and `klYn` allows every phase θ < H_n, as in the source. Part (a) is unique existence of the marked tiling (phase, type sequence). Part (b) is a continuous tiling section on Y_n, which together with (a) is the continuous dependence the source claims. Part (c) states the refinement concretely, and I checked the index arithmetic: child r of parent tile k starts at kH_{n+1} − θ' + rH_n, which is n-tile index 3m_n k − ⌊θ'/H_n⌋ + r when θ = θ' mod H_n. The child types 0^{2m}1^m for a U parent (V iff r ≥ 2m) and 0^m1^{2m} for a V parent (V iff r ≥ m) are encoded correctly. Uniqueness on all of Y_n (not only on Y) is true and is what the source asserts.",
+          "definitions": "$U_0=0$, $V_0=1$, $m_n=(n+1)!$, $U_{n+1}=U_n^{2m_n}V_n^{m_n}$, $V_{n+1}=U_n^{m_n}V_n^{2m_n}$, common length $H_n$. $Y_n$ = all bi-infinite concatenations of $U_n,V_n$ with every phase modulo $H_n$; $Y=\\bigcap_n Y_n$. A marked tiling of a point of $Y_n$ is a phase $\\theta\\in[0,H_n)$ (position of the origin in its tile) together with a bi-infinite type sequence in $\\{U_n,V_n\\}$ whose concatenation is the point.",
+          "hypotheses": "None beyond $y\\in Y_n$ (resp. $y\\in Y$ for refinement).",
+          "reviewer": "site-review-9xurMsUc0jdF7BU1R1fa09_e3IHVGLTreycPLyBYKg4",
+          "scope": "Original curated target direct-9ba883b418847d42c7ac46a6 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Set $U_0=0$, $V_0=1$, $m_n=(n+1)!$, $U_{n+1}=U_n^{2m_n}V_n^{m_n}$, $V_{n+1}=U_n^{m_n}V_n^{2m_n}$, and let $H_n$ be the common length of $U_n$ and $V_n$. Let $Y_n$ be the set of all bi-infinite concatenations of $U_n,V_n$ with every phase modulo $H_n$, and $Y=\\bigcap_nY_n$. A marked tiling of $y\\in Y_n$ is a phase $\\theta\\in\\{0,\\dots,H_n-1\\}$ (the position of the origin in its tile) together with a type sequence $t:\\mathbb Z\\to\\{U,V\\}$ whose concatenation is $y$. Then for every $n$: (a) every $y\\in Y_n$ has exactly one marked tiling; (b) the map $y\\mapsto(\\theta,t)$ is continuous on $Y_n$; (c) for $y\\in Y$ the level-$n$ tiling refines the level-$(n+1)$ tiling, that is $\\theta_n=\\theta_{n+1}\\bmod H_n$, and each $(n+1)$-tile of type $U_{n+1}$ (resp. $V_{n+1}$) splits into $n$-tiles of types $U^{2m_n}V^{m_n}$ (resp. $U^{m_n}V^{2m_n}$). The case $n=0$ is included, with $H_0=1$."
+        },
+        "dependencies": "Only the word recursion; the transitions $10$ in the type sequence mark parent starts and the run lengths $2m_n$ vs $m_n$ distinguish parent types.",
+        "domains": "$n\\in\\mathbb N$; points $y\\in A^{\\mathbb Z}$; phases $\\theta\\in\\{0,\\dots,H_n-1\\}$; type sequences $t:\\mathbb Z\\to\\{U,V\\}$.",
+        "evidence": {
+          "audit_sha256": "e6853e9e7b1e9e78ee49d543a8b81cebfe7c4fe6c88c01334bf5e69f963f9678",
+          "owner_pull_request": 1,
+          "proposal_sha256": "12b1b070470fab0d0a1c8a51ba55d852ab429aaae2b1447485c369ea31cd49d9"
+        },
+        "nonvacuity": "$Y_n$ is nonempty (any type sequence gives a point) and $Y\\neq\\varnothing$ by compactness and $Y_{n+1}\\subseteq Y_n$ (source, Section 2).",
+        "preparer": "site-publication-4b5d852729ff1dec6644740d2396ba7960654115",
+        "reviewer": "site-review-9xurMsUc0jdF7BU1R1fa09_e3IHVGLTreycPLyBYKg4",
+        "source_sha256": "b840135a85a59be6116f9e615f244b7e696532fb513ee76798e24324668513fe",
+        "target_digest": "1c823752f78758eebc4eba03bd03fa5710be7fa0a8f00c33be6699926e397aab"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "4b5d852729ff1dec6644740d2396ba7960654115",
         "sha256": "b840135a85a59be6116f9e615f244b7e696532fb513ee76798e24324668513fe"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1c823752f78758eebc4eba03bd03fa5710be7fa0a8f00c33be6699926e397aab"
     }
   }
